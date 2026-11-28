@@ -5,15 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FeLa & Co. | Estudio Creativo & Contenido Orgánico en Colonia del Sacramento</title>
   <style>
-    /* Carga de tu tipografía original Amoresa Aged */
-    @font-face {
-      font-family: 'Amoresa Aged';
-      src: url('./AmoresaAged.woff2') format('woff2');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-
     :root {
       --primary: #BA4D99;
       --primary-dark: #9B3A7E;
@@ -70,7 +61,7 @@
     .nav-container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0.9rem 2rem;
+      padding: 0.85rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -80,7 +71,6 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      padding: 4px 8px;
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -88,13 +78,10 @@
       transform: scale(1.04);
     }
 
-    .logo-text {
-      font-family: 'Amoresa Aged', cursive;
-      font-size: 2.9rem;
-      font-weight: normal;
-      color: var(--primary);
-      line-height: 1.1;
-      letter-spacing: 0.01em;
+    .logo-img {
+      height: 56px;
+      width: auto;
+      display: block;
     }
 
     nav ul {
@@ -727,10 +714,10 @@
     /* Responsive */
     @media (max-width: 820px) {
       .nav-container {
-        padding: 0.85rem 1.2rem;
+        padding: 0.8rem 1.2rem;
       }
-      .logo-text {
-        font-size: 2.4rem;
+      .logo-img {
+        height: 46px;
       }
       nav ul {
         gap: 1rem;
@@ -769,7 +756,7 @@
   <header>
     <div class="nav-container">
       <a href="#" class="logo-link">
-        <span class="logo-text">Fe La</span>
+        <img src="./logo.png" alt="FeLa & Co." class="logo-img">
       </a>
       <nav>
         <ul>
