@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FeLa & Co. | Estudio Creativo & Contenido Orgánico en Colonia del Sacramento</title>
+  <title>FeLa & Co. | Agencia de Marketing, Contenido Orgánico & Diseño Web</title>
   <style>
     :root {
       --primary: #BA4D99;
@@ -36,7 +36,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Barra de progreso de lectura superior */
+    /* Barra de progreso de lectura */
     .scroll-progress {
       position: fixed;
       top: 0;
@@ -46,7 +46,7 @@
       background-size: 200% 100%;
       animation: gradientShift 4s ease infinite;
       width: 0%;
-      z-index: 999;
+      z-index: 1000;
       transition: width 0.1s ease-out;
     }
 
@@ -56,11 +56,36 @@
       100% { background-position: 0% 50%; }
     }
 
+    /* Barra superior de Promo Diciembre y Enero */
+    .promo-top-bar {
+      background-color: var(--primary);
+      color: var(--white);
+      text-align: center;
+      padding: 0.55rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      position: relative;
+      z-index: 101;
+    }
+
+    .promo-top-bar a {
+      color: var(--white);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-left: 0.4rem;
+      font-weight: 700;
+    }
+
+    .promo-top-bar a:hover {
+      color: var(--secondary);
+    }
+
     /* Navegación */
     header {
       position: sticky;
       top: 0;
-      background-color: rgba(250, 245, 237, 0.9);
+      background-color: rgba(250, 245, 237, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(186, 77, 153, 0.15);
       z-index: 100;
@@ -68,7 +93,7 @@
     }
 
     header.scrolled {
-      box-shadow: 0 8px 30px rgba(43, 30, 39, 0.05);
+      box-shadow: 0 8px 30px rgba(43, 30, 39, 0.06);
     }
 
     .nav-container {
@@ -92,7 +117,7 @@
     }
 
     .logo-img {
-      height: 92px;
+      height: 88px;
       width: auto;
       display: block;
     }
@@ -100,14 +125,14 @@
     nav ul {
       list-style: none;
       display: flex;
-      gap: 1.6rem;
+      gap: 1.5rem;
       align-items: center;
     }
 
     nav a.nav-link {
       text-decoration: none;
       color: var(--text-dark);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 500;
       position: relative;
       padding-bottom: 3px;
@@ -125,11 +150,13 @@
       transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    nav a.nav-link:hover {
+    nav a.nav-link:hover,
+    nav a.nav-link.active {
       color: var(--primary);
     }
 
-    nav a.nav-link:hover::after {
+    nav a.nav-link:hover::after,
+    nav a.nav-link.active::after {
       width: 100%;
     }
 
@@ -161,9 +188,9 @@
       text-decoration: none;
       background-color: var(--primary);
       color: var(--white);
-      padding: 0.65rem 1.45rem;
+      padding: 0.65rem 1.4rem;
       border-radius: 50px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
     }
@@ -174,7 +201,7 @@
       box-shadow: 0 8px 20px rgba(186, 77, 153, 0.3);
     }
 
-    /* Hero Section con formas ambientales flotantes y entrada escalonada */
+    /* Hero Section */
     .hero-wrapper {
       position: relative;
       overflow: hidden;
@@ -214,7 +241,7 @@
     .hero {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 5rem 2rem 4.8rem;
+      padding: 4.8rem 2rem 4.5rem;
       text-align: center;
     }
 
@@ -272,7 +299,7 @@
       line-height: 1.12;
       letter-spacing: -0.03em;
       color: var(--text-dark);
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto 1.5rem;
     }
 
@@ -290,7 +317,7 @@
     .hero p {
       font-size: 1.15rem;
       color: var(--text-muted);
-      max-width: 650px;
+      max-width: 660px;
       margin: 0 auto 2.5rem;
     }
 
@@ -306,11 +333,11 @@
       overflow: hidden;
       background-color: var(--primary);
       color: var(--white);
-      padding: 1rem 2.2rem;
+      padding: 1rem 2.1rem;
       border-radius: 50px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.98rem;
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
@@ -339,14 +366,14 @@
     }
 
     .btn-secondary {
-      background-color: transparent;
+      background-color: var(--white);
       color: var(--primary);
       border: 1.5px solid var(--primary);
-      padding: 1rem 2.2rem;
+      padding: 1rem 2.1rem;
       border-radius: 50px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.98rem;
       transition: background-color 0.25s ease, transform 0.25s ease;
     }
 
@@ -355,7 +382,7 @@
       transform: translateY(-3px);
     }
 
-    /* CINTAS DESLIZANTES (MARQUEE) */
+    /* Cintas deslizantes */
     .marquee-section {
       padding: 1.5rem 0 2.5rem;
       overflow: hidden;
@@ -429,11 +456,97 @@
       100% { transform: translateX(0); }
     }
 
-    /* Sección Servicios con Tilt 3D interactivo */
+    /* Sección Promo Destacada Web USD 190 */
+    .promo-banner-section {
+      max-width: 1120px;
+      margin: 2rem auto 0;
+      padding: 0 2rem;
+    }
+
+    .promo-card {
+      background: linear-gradient(135deg, var(--primary) 0%, #8E3272 100%);
+      color: var(--white);
+      border-radius: 26px;
+      padding: 3rem 3.2rem;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+      box-shadow: 0 20px 44px rgba(186, 77, 153, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promo-pill {
+      display: inline-block;
+      background-color: var(--secondary);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+
+    .promo-card h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+      line-height: 1.18;
+      margin-bottom: 0.9rem;
+      letter-spacing: -0.02em;
+    }
+
+    .promo-card p {
+      color: var(--secondary);
+      font-size: 1.02rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .promo-price-box {
+      background-color: var(--white);
+      color: var(--text-dark);
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+    }
+
+    .promo-price-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .promo-price-amount {
+      font-size: 3.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      margin: 0.35rem 0;
+      letter-spacing: -0.03em;
+    }
+
+    .promo-price-amount span {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .promo-price-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 1.3rem;
+    }
+
+    /* Sección Servicios */
     .services {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 4.5rem 2rem;
+      padding: 4.8rem 2rem;
     }
 
     .section-header {
@@ -478,7 +591,7 @@
 
     .service-card.featured {
       background-color: var(--secondary);
-      border-color: var(--primary);
+      border: 2px solid var(--primary);
     }
 
     .service-tag {
@@ -536,9 +649,7 @@
       background-color: var(--primary);
       color: var(--white);
       padding: 5.5rem 2rem;
-      margin: 2.5rem 0;
-      position: relative;
-      overflow: hidden;
+      margin: 2rem 0;
     }
 
     .approach-container {
@@ -594,7 +705,7 @@
       color: var(--secondary);
     }
 
-    /* Sección Nosotros / Dirección */
+    /* Sección Nosotros / La Agencia */
     .about {
       max-width: 1120px;
       margin: 0 auto;
@@ -611,11 +722,6 @@
       gap: 3rem;
       align-items: center;
       box-shadow: 0 12px 30px rgba(43, 30, 39, 0.03);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .about-card:hover {
-      box-shadow: 0 20px 42px rgba(186, 77, 153, 0.08);
     }
 
     .about-content h2 {
@@ -641,14 +747,6 @@
       border: 1px solid rgba(186, 77, 153, 0.15);
     }
 
-    .highlight-item {
-      transition: transform 0.25s ease;
-    }
-
-    .highlight-item:hover {
-      transform: translateX(5px);
-    }
-
     .highlight-item strong {
       display: block;
       color: var(--primary);
@@ -661,24 +759,33 @@
       color: var(--text-dark);
     }
 
-    /* Sección Contacto */
+    /* Sección Agendar Llamada Gratis 30 min */
     .contact {
-      max-width: 760px;
+      max-width: 820px;
       margin: 0 auto;
       padding: 5.5rem 2rem 6.5rem;
       text-align: center;
     }
 
+    .contact-box {
+      background-color: var(--white);
+      border: 1px solid rgba(186, 77, 153, 0.22);
+      border-radius: 28px;
+      padding: 3.5rem 2.5rem;
+      box-shadow: 0 18px 40px rgba(186, 77, 153, 0.08);
+    }
+
     .contact h2 {
-      font-size: 2.4rem;
+      font-size: 2.3rem;
       letter-spacing: -0.02em;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
     .contact p {
       color: var(--text-muted);
       font-size: 1.06rem;
-      margin-bottom: 2.3rem;
+      max-width: 580px;
+      margin: 0 auto 2.2rem;
     }
 
     .contact-actions {
@@ -689,7 +796,7 @@
       flex-wrap: wrap;
     }
 
-    /* Footer Profesional */
+    /* Footer */
     footer {
       background-color: var(--white);
       border-top: 1px solid rgba(186, 77, 153, 0.18);
@@ -802,7 +909,6 @@
     .dev-credit strong {
       color: var(--primary);
       font-weight: 700;
-      letter-spacing: 0.01em;
     }
 
     /* Botón Flotante de WhatsApp */
@@ -858,7 +964,7 @@
       transform: translateX(0);
     }
 
-    /* Animaciones de aparición al hacer scroll (Reveal) */
+    /* Reveal */
     .reveal {
       opacity: 0;
       transform: translateY(30px);
@@ -877,27 +983,30 @@
     /* Responsive */
     @media (max-width: 820px) {
       .nav-container {
-        padding: 0.65rem 1.2rem;
+        padding: 0.6rem 1.2rem;
       }
       .logo-img {
-        height: 68px;
+        height: 66px;
       }
       nav ul {
-        gap: 0.85rem;
+        gap: 0.8rem;
       }
       .hide-mobile {
         display: none;
       }
+      .promo-card,
       .approach-container,
       .about-card {
         grid-template-columns: 1fr;
         gap: 2rem;
       }
-      .about-card {
+      .promo-card,
+      .about-card,
+      .contact-box {
         padding: 2rem 1.5rem;
       }
       .hero {
-        padding: 3.8rem 1.5rem 3.2rem;
+        padding: 3.6rem 1.5rem 3rem;
       }
       .footer-top,
       .footer-bottom {
@@ -920,21 +1029,26 @@
 </head>
 <body>
 
-  <!-- Barra de progreso de lectura -->
+  <!-- Barra de progreso -->
   <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Barra superior de Promo Diciembre y Enero -->
+  <div class="promo-top-bar">
+    ✦ PROMO DICIEMBRE & ENERO: Tu página web profesional por <strong>USD 190</strong> · <a href="#promo-web">Ver detalles</a>
+  </div>
 
   <!-- Navegación -->
   <header id="mainHeader">
     <div class="nav-container">
-      <a href="#" class="logo-link">
-        <img src="./logo.png" alt="FeLa & Co." class="logo-img">
+      <a href="index.html" class="logo-link">
+        <img src="./logo.png" alt="FeLa & Co. Agencia de Marketing" class="logo-img">
       </a>
       <nav>
         <ul>
-          <li class="hide-mobile"><a href="#servicios" class="nav-link">Servicios</a></li>
-          <li class="hide-mobile"><a href="#metodo" class="nav-link">Cómo trabajamos</a></li>
-          <li class="hide-mobile"><a href="#nosotros" class="nav-link">Nosotros</a></li>
-          <li><a href="https://felacuadra.com" target="_blank" rel="noopener" class="nav-link">FeLa & Co. </a></li>
+          <li class="hide-mobile"><a href="index.html" class="nav-link active">Inicio</a></li>
+          <li class="hide-mobile"><a href="servicios.html" class="nav-link">Servicios</a></li>
+          <li class="hide-mobile"><a href="nosotros.html" class="nav-link">La Agencia</a></li>
+          <li><a href="https://felacuadra.com" target="_blank" rel="noopener" class="nav-link">Fe Lacuadra</a></li>
           <li>
             <a href="https://www.instagram.com/fela__co/" target="_blank" rel="noopener" class="nav-ig" aria-label="Instagram de FeLa & Co.">
               <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -942,7 +1056,7 @@
               </svg>
             </a>
           </li>
-          <li><a href="#contacto" class="nav-cta">Hablemos</a></li>
+          <li><a href="#agendar" class="nav-cta">Agendar llamada</a></li>
         </ul>
       </nav>
     </div>
@@ -953,105 +1067,117 @@
     <div class="ambient-orb orb-1"></div>
     <div class="ambient-orb orb-2"></div>
     <section class="hero">
-      <span class="badge hero-anim hero-anim-1"><span class="pulse-dot"></span> Colonia del Sacramento · Estudio Creativo</span>
+      <span class="badge hero-anim hero-anim-1"><span class="pulse-dot"></span> Agencia de Marketing · Colonia del Sacramento</span>
       <h1 class="hero-anim hero-anim-2">Contenido real, estrategia clara y presencia digital <span class="dynamic-word" id="rotatingWord">con identidad.</span></h1>
-      <p class="hero-anim hero-anim-3">Ayudamos a marcas a construir una comunicación orgánica auténtica: diseñamos la estrategia, vamos a grabar tu contenido en Colonia del Sacramento y creamos tu espacio digital para que conectes con tus clientes.</p>
+      <p class="hero-anim hero-anim-3">Ayudamos a marcas de productos y servicios a vender con ritmo: diseñamos la estrategia, vamos a grabar tu contenido en Colonia del Sacramento y desarrollamos tu página web profesional.</p>
       <div class="hero-buttons hero-anim hero-anim-4">
-        <a href="#contacto" class="btn-primary">Trabajemos juntos</a>
-        <a href="#servicios" class="btn-secondary">Ver servicios</a>
+        <a href="#agendar" class="btn-primary">Agendar llamada gratis (30 min)</a>
+        <a href="#promo-web" class="btn-secondary">Ver Promo Web USD 190</a>
       </div>
     </section>
   </div>
 
-  <!-- Doble Cinta Deslizante (Marquee) -->
+  <!-- Cintas Deslizantes -->
   <div class="marquee-section" aria-hidden="true">
-    <!-- Cinta 1 -->
     <div class="marquee-track-wrapper marquee-primary">
       <div class="marquee-content">
-        <span class="marquee-item">Estrategia Orgánica <span class="marquee-star">✦</span></span>
+        <span class="marquee-item">Agencia de Marketing <span class="marquee-star">✦</span></span>
         <span class="marquee-item">Grabación Presencial en Colonia <span class="marquee-star">✦</span></span>
-        <span class="marquee-item">Diseño Web Minimalista <span class="marquee-star">✦</span></span>
-        <span class="marquee-item">Branding & Identidad <span class="marquee-star">✦</span></span>
-        <span class="marquee-item">Contenido con Propósito <span class="marquee-star">✦</span></span>
+        <span class="marquee-item">Promo Web USD 190 · Dic & Ene <span class="marquee-star">✦</span></span>
+        <span class="marquee-item">Branding & Estrategia Orgánica <span class="marquee-star">✦</span></span>
       </div>
       <div class="marquee-content">
-        <span class="marquee-item">Estrategia Orgánica <span class="marquee-star">✦</span></span>
+        <span class="marquee-item">Agencia de Marketing <span class="marquee-star">✦</span></span>
         <span class="marquee-item">Grabación Presencial en Colonia <span class="marquee-star">✦</span></span>
-        <span class="marquee-item">Diseño Web Minimalista <span class="marquee-star">✦</span></span>
-        <span class="marquee-item">Branding & Identidad <span class="marquee-star">✦</span></span>
-        <span class="marquee-item">Contenido con Propósito <span class="marquee-star">✦</span></span>
+        <span class="marquee-item">Promo Web USD 190 · Dic & Ene <span class="marquee-star">✦</span></span>
+        <span class="marquee-item">Branding & Estrategia Orgánica <span class="marquee-star">✦</span></span>
       </div>
     </div>
 
-    <!-- Cinta 2 (Dirección opuesta) -->
     <div class="marquee-track-wrapper marquee-secondary marquee-reverse">
       <div class="marquee-content">
         <span class="marquee-item">+10 Años en Comunicación <span class="marquee-star">•</span></span>
         <span class="marquee-item">Colonia del Sacramento, Uruguay <span class="marquee-star">•</span></span>
-        <span class="marquee-item">Reels & TikTok Orgánico <span class="marquee-star">•</span></span>
+        <span class="marquee-item">Llamada Diagnóstico Gratis 30 Min <span class="marquee-star">•</span></span>
         <span class="marquee-item">Sitios Web que Convierten <span class="marquee-star">•</span></span>
-        <span class="marquee-item">Estética & Estrategia <span class="marquee-star">•</span></span>
       </div>
       <div class="marquee-content">
         <span class="marquee-item">+10 Años en Comunicación <span class="marquee-star">•</span></span>
         <span class="marquee-item">Colonia del Sacramento, Uruguay <span class="marquee-star">•</span></span>
-        <span class="marquee-item">Reels & TikTok Orgánico <span class="marquee-star">•</span></span>
+        <span class="marquee-item">Llamada Diagnóstico Gratis 30 Min <span class="marquee-star">•</span></span>
         <span class="marquee-item">Sitios Web que Convierten <span class="marquee-star">•</span></span>
-        <span class="marquee-item">Estética & Estrategia <span class="marquee-star">•</span></span>
       </div>
     </div>
   </div>
 
+  <!-- Bloque Promo Web USD 190 -->
+  <section id="promo-web" class="promo-banner-section reveal">
+    <div class="promo-card">
+      <div>
+        <span class="promo-pill">✦ Especial Diciembre & Enero</span>
+        <h2>Lanzá tu página web profesional antes de arrancar el año.</h2>
+        <p>Dejá de perder clientes por no tener un espacio propio fuera de redes. Diseñamos y publicamos tu web minimalista, rápida, adaptada a celulares y conectada directo a tu WhatsApp.</p>
+        <a href="servicios.html" style="color: var(--white); font-weight: 600; text-underline-offset: 4px;">Ver todo lo que incluye el plan web →</a>
+      </div>
+      <div class="promo-price-box">
+        <span class="promo-price-label">Tarifa promocional</span>
+        <div class="promo-price-amount"><span>USD</span> 190</div>
+        <span class="promo-price-note">Válido reservando en Diciembre y Enero</span>
+        <a href="https://wa.me/59891928528?text=Hola!%20Quiero%20reservar%20la%20Promo%20Web%20de%20USD%20190%20de%20Diciembre%2FEnero." target="_blank" rel="noopener" class="btn-primary" style="width: 100%; justify-content: center;">Reservar mi cupo</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Servicios -->
   <section id="servicios" class="services">
     <div class="section-header reveal">
-      <h2>Servicios</h2>
-      <p>Soluciones pensadas para marcas que buscan orden, estética y resultados orgánicos.</p>
+      <h2>Servicios de la Agencia</h2>
+      <p>Soluciones integrales para marcas que buscan orden, estética y resultados orgánicos.</p>
     </div>
 
     <div class="services-grid">
-      <!-- Servicio 1: Destacado -->
-      <article class="service-card featured tilt-card reveal delay-1">
+      <!-- Servicio 1 -->
+      <article class="service-card tilt-card reveal delay-1">
         <div>
-          <span class="service-tag">Servicio Principal · Presencial</span>
+          <span class="service-tag">Redes Sociales · Presencial</span>
           <h3>Estrategia & Creación de Contenido Orgánico</h3>
-          <p>Nos encargamos de todo el proceso creativo en redes sociales: desde pensar qué comunicar hasta ir personalmente a grabar el material de tu marca en Colonia del Sacramento.</p>
+          <p>Pensamos qué comunicar y vamos personalmente a grabar el material de tu marca en Colonia del Sacramento.</p>
         </div>
         <ul class="service-list">
-          <li>Planificación y estrategia de contenido mensual</li>
-          <li>Jornadas de grabación presencial en Colonia del Sacramento</li>
-          <li>Edición y armado de piezas orgánicas (Reels, TikTok, posts)</li>
-          <li>Guiones e ideas alineadas a la voz de tu marca</li>
+          <li>Planificación y estrategia mensual</li>
+          <li>Jornadas de grabación presencial en Colonia</li>
+          <li>Edición de Reels, TikTok y piezas orgánicas</li>
+          <li>Guiones e ideas alineadas a tu marca</li>
         </ul>
       </article>
 
-      <!-- Servicio 2 -->
-      <article class="service-card tilt-card reveal delay-2">
+      <!-- Servicio 2: Promo -->
+      <article class="service-card featured tilt-card reveal delay-2">
         <div>
-          <span class="service-tag">Presencia Digital</span>
+          <span class="service-tag">Promo Dic & Ene · USD 190</span>
           <h3>Creación de Páginas Web</h3>
-          <p>Desarrollamos sitios web minimalistas, dinámicos y directos al grano. Ideales para presentar tus servicios, centralizar tus enlaces y convertir visitas en consultas reales.</p>
+          <p>Sitios web profesionales, dinámicos y directos al grano para presentar tus servicios y convertir visitas en consultas reales.</p>
         </div>
         <ul class="service-list">
-          <li>Diseño limpio, moderno y adaptado a celulares</li>
-          <li>Animaciones sutiles y experiencia de navegación fluida</li>
-          <li>Integración directa con WhatsApp y redes sociales</li>
+          <li>Diseño moderno 100% adaptado a celulares</li>
+          <li>Integración directa con WhatsApp y agenda</li>
           <li>Publicación y configuración de dominio</li>
+          <li>Entrega ágil llave en mano</li>
         </ul>
       </article>
 
-      <!-- Servicio 3: Plus -->
+      <!-- Servicio 3 -->
       <article class="service-card tilt-card reveal delay-3">
         <div>
-          <span class="service-tag">Complemento</span>
-          <h3>Identidad & Branding</h3>
-          <p>Creamos el punto de partida para que tu marca se vea coherente en cada punto de contacto, tanto en redes sociales como en tu página web.</p>
+          <span class="service-tag">Identidad Visual</span>
+          <h3>Branding & Diseño de Marca</h3>
+          <p>Creamos las bases visuales para que tu negocio se vea sólido y coherente en redes sociales, locales y web.</p>
         </div>
         <ul class="service-list">
-          <li>Definición de paleta de colores y tipografías</li>
+          <li>Paleta de colores y tipografías</li>
           <li>Diseño de logotipo y variantes</li>
-          <li>Lineamientos visuales para redes sociales</li>
-          <li>Kit base listo para usar en tus piezas</li>
+          <li>Lineamientos visuales para Instagram</li>
+          <li>Kit base listo para usar</li>
         </ul>
       </article>
     </div>
@@ -1062,33 +1188,33 @@
     <div class="approach-container">
       <div class="reveal">
         <h2>No solo te decimos qué publicar: vamos y lo grabamos con vos.</h2>
-        <p>Muchas marcas en Colonia del Sacramento se frenan porque no tienen tiempo ni ojo para filmarse. Nuestro enfoque combina planificación estratégica con producción presencial para que tengas contenido auténtico sin frenar tu operación diaria.</p>
+        <p>Combinamos planificación estratégica de agencia con producción presencial en Colonia del Sacramento para que tengas contenido auténtico sin frenar tu operación diaria.</p>
       </div>
       <div class="steps-box">
         <div class="step-item reveal delay-1">
-          <strong>01. Bajada a tierra y estrategia</strong>
+          <strong>01. Diagnóstico y estrategia</strong>
           <span>Definimos objetivos, pilares de contenido y las ideas exactas antes de prender la cámara.</span>
         </div>
         <div class="step-item reveal delay-2">
           <strong>02. Jornada de grabación en Colonia</strong>
-          <span>Vamos a tu local, estudio o locación en Colonia del Sacramento y grabamos todo el material de forma ágil y dirigida.</span>
+          <span>Vamos a tu local, estudio o locación y grabamos todo el material de forma ágil y dirigida.</span>
         </div>
         <div class="step-item reveal delay-3">
-          <strong>03. Edición y lanzamiento</strong>
-          <span>Recibís las piezas listas para publicar o gestionamos la presencia completa de tu marca.</span>
+          <strong>03. Edición, web y lanzamiento</strong>
+          <span>Entregamos tus piezas listas para publicar y tu plataforma web activa para recibir clientes.</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Nosotros -->
+  <!-- La Agencia -->
   <section id="nosotros" class="about">
     <div class="about-card reveal">
       <div class="about-content">
-        <span class="service-tag">El estudio</span>
+        <span class="service-tag">La Agencia</span>
         <h2>Estrategia corporativa aplicada a marcas cercanas.</h2>
         <p>FeLa & Co. nace en Colonia del Sacramento (Uruguay) bajo la dirección de Fernanda Lacuadra, comunicadora argentina con <strong>más de 10 años de experiencia en comunicación</strong>.</p>
-        <p>Tras una sólida trayectoria trabajando en empresas multinacionales, trasladamos esa metodología, orden y criterio estratégico a un equipo creativo pensado para acompañar a negocios y proyectos que buscan crecer de forma orgánica y genuina.</p>
+        <p>Tras una sólida trayectoria trabajando en empresas multinacionales, trasladamos esa metodología y criterio estratégico a una agencia pensada para acompañar a negocios y proyectos que buscan crecer con ritmo y autenticidad.</p>
       </div>
       <div class="about-highlights">
         <div class="highlight-item">
@@ -1097,41 +1223,44 @@
         </div>
         <div class="highlight-item">
           <strong>Experiencia multinacional</strong>
-          <span>Metodología y estructura probada adaptada a la escala de cada proyecto.</span>
+          <span>Metodología y estructura probada adaptada a la escala de cada cliente.</span>
         </div>
         <div class="highlight-item">
           <strong>Base en Colonia del Sacramento</strong>
-          <span>Producción presencial local y desarrollo digital para marcas de toda la región.</span>
+          <span>Producción presencial local y desarrollo web para marcas de toda la región.</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Contacto -->
-  <section id="contacto" class="contact reveal">
-    <h2>¿Le damos forma a tu marca?</h2>
-    <p>Escribinos para contarnos sobre tu proyecto en Colonia del Sacramento o coordinar una reunión para tus redes y tu web.</p>
-    <div class="contact-actions">
-      <a href="https://wa.me/59891928528?text=Hola!%20Me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20FeLa%20%26%20Co." target="_blank" rel="noopener" class="btn-primary">Enviar mensaje por WhatsApp</a>
-      <a href="https://www.instagram.com/fela__co/" target="_blank" rel="noopener" class="btn-secondary">Ver Instagram @fela__co</a>
+  <!-- Sección Agendar Llamada Gratis 30 Min -->
+  <section id="agendar" class="contact reveal">
+    <div class="contact-box">
+      <span class="badge"><span class="pulse-dot"></span> Sin cargo · 30 Minutos</span>
+      <h2>Agendá una llamada gratuita para analizar tu marca</h2>
+      <p>Conversamos 30 minutos por videollamada sobre tus redes, tu página web o la promo de USD 190 para darte claridad sobre el mejor paso para tu negocio.</p>
+      <div class="contact-actions">
+        <a href="https://wa.me/59891928528?text=Hola!%20Quiero%20agendar%20mi%20llamada%20gratuita%20de%2030%20minutos%20con%20FeLa%20%26%20Co." target="_blank" rel="noopener" class="btn-primary">Agendar llamada gratis (30 min)</a>
+        <a href="https://www.instagram.com/fela__co/" target="_blank" rel="noopener" class="btn-secondary">Escribirnos por Instagram</a>
+      </div>
     </div>
   </section>
 
-  <!-- Footer Profesional -->
+  <!-- Footer -->
   <footer>
     <div class="footer-inner">
       <div class="footer-top">
         <div class="footer-brand-info">
-          <strong style="color: var(--primary); font-size: 1.15rem; letter-spacing: -0.02em;">FeLa & Co.</strong>
-          <p>Estudio creativo, estrategia orgánica y diseño web · Colonia del Sacramento, Uruguay.</p>
+          <strong style="color: var(--primary); font-size: 1.15rem;">FeLa & Co. · Agencia de Marketing</strong>
+          <p>Contenido orgánico, branding y desarrollo web · Colonia del Sacramento, Uruguay.</p>
         </div>
 
         <div class="footer-links">
-          <a href="#servicios">Servicios</a>
-          <a href="#metodo">Cómo trabajamos</a>
-          <a href="#nosotros">Nosotros</a>
-          <a href="https://felacuadra.com" target="_blank" rel="noopener">Ir a Fe Lacuadra</a>
-          <a href="https://www.instagram.com/fela__co/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram de FeLa & Co.">
+          <a href="index.html">Inicio</a>
+          <a href="servicios.html">Servicios</a>
+          <a href="nosotros.html">La Agencia</a>
+          <a href="https://felacuadra.com" target="_blank" rel="noopener">Fe Lacuadra</a>
+          <a href="https://www.instagram.com/fela__co/" target="_blank" rel="noopener" class="footer-social-btn">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
             </svg>
@@ -1142,7 +1271,7 @@
 
       <div class="footer-bottom">
         <span>© 2026 FeLa & Co. Todos los derechos reservados.</span>
-        <a href="#" class="dev-credit" title="Diseño y desarrollo web por FeLa & Co.">
+        <a href="index.html" class="dev-credit">
           <span class="dev-credit-dot"></span>
           <span>Diseño & Desarrollo Web por <strong>FeLa & Co.</strong></span>
         </a>
@@ -1158,24 +1287,17 @@
     </svg>
   </a>
 
-  <!-- Scripts de interactividad y animaciones -->
+  <!-- Scripts -->
   <script>
-    // 1. Barra de progreso superior y sombra del menú al hacer scroll
     const header = document.getElementById('mainHeader');
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = (scrollTop / docHeight) * 100;
       document.getElementById('scrollProgress').style.width = progress + '%';
-
-      if (scrollTop > 20) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
+      header.classList.toggle('scrolled', scrollTop > 20);
     });
 
-    // 2. Animación de aparición suave al hacer scroll (Intersection Observer)
     const revealElements = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1185,14 +1307,11 @@
         }
       });
     }, { threshold: 0.12 });
-
     revealElements.forEach(el => revealObserver.observe(el));
 
-    // 3. Palabras rotativas en el titular principal
     const words = ['con identidad.', 'que conecta.', 'en movimiento.', 'con estrategia.'];
     let wordIndex = 0;
     const rotatingEl = document.getElementById('rotatingWord');
-
     setInterval(() => {
       rotatingEl.classList.add('fade-out');
       setTimeout(() => {
@@ -1202,27 +1321,20 @@
       }, 350);
     }, 3200);
 
-    // 4. Efecto Tilt 3D interactivo en tarjetas de servicios (solo escritorio)
     const tiltCards = document.querySelectorAll('.tilt-card');
     tiltCards.forEach(card => {
       card.addEventListener('mousemove', (e) => {
         if (window.innerWidth <= 820) return;
         const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -4;
-        const rotateY = ((x - centerX) / centerX) * 4;
+        const rotateX = (((e.clientY - rect.top) - rect.height / 2) / (rect.height / 2)) * -4;
+        const rotateY = (((e.clientX - rect.left) - rect.width / 2) / (rect.width / 2)) * 4;
         card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
       });
-
       card.addEventListener('mouseleave', () => {
         card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
       });
     });
 
-    // 5. Contador animado para "+10 años"
     const counters = document.querySelectorAll('.counter');
     const counterObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1232,21 +1344,15 @@
           const prefix = el.getAttribute('data-prefix') || '';
           const suffix = el.getAttribute('data-suffix') || '';
           let current = 0;
-          const stepTime = Math.max(40, Math.floor(900 / target));
-
           const timer = setInterval(() => {
             current += 1;
             el.textContent = `${prefix}${current}${suffix}`;
-            if (current >= target) {
-              clearInterval(timer);
-            }
-          }, stepTime);
-
+            if (current >= target) clearInterval(timer);
+          }, Math.max(40, Math.floor(900 / target)));
           counterObserver.unobserve(el);
         }
       });
     }, { threshold: 0.5 });
-
     counters.forEach(counter => counterObserver.observe(counter));
   </script>
 
