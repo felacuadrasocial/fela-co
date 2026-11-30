@@ -41,10 +41,10 @@
       position: fixed;
       top: 0;
       left: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--primary), #E285C6, var(--primary));
+      height: 3.5px;
+      background: linear-gradient(90deg, var(--primary), #E978C5, var(--primary));
       background-size: 200% 100%;
-      animation: gradientShift 4s ease infinite;
+      animation: gradientShift 3.5s ease infinite;
       width: 0%;
       z-index: 1000;
       transition: width 0.1s ease-out;
@@ -58,10 +58,10 @@
 
     /* Barra superior de Promo */
     .promo-top-bar {
-      background-color: var(--primary);
+      background: linear-gradient(90deg, var(--primary) 0%, #D154A8 50%, var(--primary) 100%);
       color: var(--white);
       text-align: center;
-      padding: 0.55rem 1rem;
+      padding: 0.6rem 1rem;
       font-size: 0.85rem;
       font-weight: 600;
       letter-spacing: 0.02em;
@@ -93,7 +93,7 @@
     }
 
     header.scrolled {
-      box-shadow: 0 8px 30px rgba(43, 30, 39, 0.06);
+      box-shadow: 0 8px 30px rgba(43, 30, 39, 0.07);
     }
 
     .nav-container {
@@ -113,7 +113,7 @@
     }
 
     .logo-link:hover {
-      transform: scale(1.05);
+      transform: scale(1.06) rotate(-1deg);
     }
 
     .logo-img {
@@ -145,7 +145,7 @@
       bottom: 0;
       left: 0;
       width: 0%;
-      height: 1.5px;
+      height: 2px;
       background-color: var(--primary);
       transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -168,14 +168,14 @@
       height: 38px;
       border-radius: 50%;
       color: var(--primary);
-      background-color: rgba(186, 77, 153, 0.08);
+      background-color: rgba(186, 77, 153, 0.1);
       transition: background-color 0.25s ease, color 0.25s ease, transform 0.3s ease;
     }
 
     .nav-ig:hover {
       background-color: var(--primary);
       color: var(--white);
-      transform: rotate(8deg) scale(1.08);
+      transform: rotate(10deg) scale(1.1);
     }
 
     .nav-ig svg {
@@ -197,8 +197,8 @@
 
     .nav-cta:hover {
       background-color: var(--primary-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(186, 77, 153, 0.3);
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 20px rgba(186, 77, 153, 0.35);
     }
 
     /* Menú Hamburguesa Móvil */
@@ -257,13 +257,13 @@
       align-items: center;
       justify-content: center;
       gap: 0.6rem;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease;
     }
 
     .btn-primary:hover {
       background-color: var(--primary-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(186, 77, 153, 0.28);
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 26px rgba(186, 77, 153, 0.32);
     }
 
     .btn-secondary {
@@ -283,7 +283,24 @@
 
     .btn-secondary:hover {
       background-color: var(--secondary);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+    }
+
+    .btn-white {
+      background-color: var(--white);
+      color: var(--primary);
+      padding: 1rem 2.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-block;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn-white:hover {
+      background-color: var(--secondary);
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
     }
 
     /* Encabezado interno de página */
@@ -308,7 +325,20 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       margin-bottom: 1.3rem;
-      border: 1px solid rgba(186, 77, 153, 0.22);
+      border: 1px solid rgba(186, 77, 153, 0.25);
+    }
+
+    .heart-beat {
+      display: inline-block;
+      color: var(--primary);
+      animation: heartBeat 1.6s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.3); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.22); }
     }
 
     .page-hero h1 {
@@ -336,7 +366,7 @@
     .detailed-services {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 1.5rem 2rem 4rem;
+      padding: 1.5rem 2rem 4.5rem;
       display: flex;
       flex-direction: column;
       gap: 2.8rem;
@@ -352,18 +382,45 @@
       gap: 3rem;
       align-items: center;
       box-shadow: 0 12px 32px rgba(43, 30, 39, 0.03);
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .service-block:hover {
+      transform: translateY(-4px);
       border-color: var(--primary);
-      box-shadow: 0 18px 40px rgba(186, 77, 153, 0.1);
+      box-shadow: 0 20px 44px rgba(186, 77, 153, 0.14);
     }
 
-    .service-block.promo-highlight {
-      background: linear-gradient(180deg, var(--white) 0%, #FFF7FE 100%);
-      border: 2px solid var(--primary);
-      position: relative;
+    /* Bloque Promo Web con Fondo Fucsia Vibrante */
+    .service-block.promo-fuchsia {
+      background: linear-gradient(135deg, var(--primary) 0%, #C94D9F 55%, #99357A 100%);
+      color: var(--white);
+      border: none;
+      box-shadow: 0 22px 48px rgba(186, 77, 153, 0.28);
+    }
+
+    .service-block.promo-fuchsia .service-number {
+      color: var(--secondary);
+    }
+
+    .service-block.promo-fuchsia h2 {
+      color: var(--white);
+    }
+
+    .service-block.promo-fuchsia p {
+      color: var(--secondary);
+    }
+
+    .service-block.promo-fuchsia .ideal-for {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border-left-color: var(--secondary);
+    }
+
+    .service-block.promo-fuchsia .deliverables-box {
+      background-color: var(--white);
+      border: none;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
     }
 
     .service-number {
@@ -406,11 +463,6 @@
       padding: 2rem;
     }
 
-    .service-block.promo-highlight .deliverables-box {
-      background-color: var(--secondary);
-      border-color: rgba(186, 77, 153, 0.3);
-    }
-
     .deliverables-box h3 {
       font-size: 1.05rem;
       color: var(--primary);
@@ -434,34 +486,39 @@
     }
 
     .deliverables-list li::before {
-      content: "✦";
+      content: "♥";
       color: var(--primary);
       position: absolute;
       left: 0;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
 
     .price-pill-inline {
       display: inline-flex;
       align-items: baseline;
       gap: 0.5rem;
-      background-color: var(--primary);
-      color: var(--white);
-      padding: 0.55rem 1.2rem;
+      background-color: var(--secondary);
+      color: var(--primary);
+      padding: 0.55rem 1.25rem;
       border-radius: 50px;
       margin-bottom: 1.2rem;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .price-pill-inline strong {
       font-size: 1.45rem;
     }
 
-    /* Preguntas Frecuentes (FAQ) */
+    /* Preguntas Frecuentes (FAQ con Fondo Fucsia) */
+    .faq-wrapper {
+      background: linear-gradient(135deg, var(--primary) 0%, #9E3880 100%);
+      padding: 5rem 2rem;
+      margin: 1rem 0 4.5rem;
+    }
+
     .faq-section {
       max-width: 860px;
       margin: 0 auto;
-      padding: 3rem 2rem 5rem;
     }
 
     .faq-header {
@@ -470,13 +527,15 @@
     }
 
     .faq-header h2 {
-      font-size: 2.1rem;
+      font-size: 2.2rem;
       letter-spacing: -0.02em;
       margin-bottom: 0.5rem;
+      color: var(--white);
     }
 
     .faq-header p {
-      color: var(--text-muted);
+      color: var(--secondary);
+      font-size: 1.04rem;
     }
 
     .faq-list {
@@ -487,14 +546,14 @@
 
     .faq-item {
       background-color: var(--white);
-      border: 1px solid rgba(186, 77, 153, 0.18);
       border-radius: 16px;
       overflow: hidden;
-      transition: border-color 0.25s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s ease;
     }
 
-    .faq-item.open {
-      border-color: var(--primary);
+    .faq-item:hover {
+      transform: translateX(4px);
     }
 
     .faq-question {
@@ -536,7 +595,7 @@
       padding: 0 1.6rem 1.4rem;
       color: var(--text-muted);
       font-size: 0.96rem;
-      border-top: 1px solid rgba(186, 77, 153, 0.1);
+      border-top: 1px solid rgba(186, 77, 153, 0.12);
       padding-top: 1rem;
     }
 
@@ -548,40 +607,27 @@
     }
 
     .cta-bottom-card {
-      background-color: var(--primary);
-      color: var(--white);
+      background-color: var(--secondary);
+      border: 2px solid var(--primary);
+      color: var(--text-dark);
       border-radius: 26px;
-      padding: 3.2rem 2.5rem;
+      padding: 3.4rem 2.5rem;
       text-align: center;
+      box-shadow: 0 16px 36px rgba(186, 77, 153, 0.14);
     }
 
     .cta-bottom-card h2 {
-      font-size: 2.1rem;
+      font-size: 2.15rem;
       margin-bottom: 0.8rem;
       letter-spacing: -0.02em;
+      color: var(--text-dark);
     }
 
     .cta-bottom-card p {
-      color: var(--secondary);
+      color: var(--text-muted);
       max-width: 580px;
       margin: 0 auto 2rem;
       font-size: 1.04rem;
-    }
-
-    .btn-white {
-      background-color: var(--white);
-      color: var(--primary);
-      padding: 1rem 2.2rem;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 700;
-      display: inline-block;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .btn-white:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
     }
 
     /* Footer */
@@ -687,11 +733,9 @@
       box-shadow: 0 6px 16px rgba(186, 77, 153, 0.12);
     }
 
-    .dev-credit-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--primary);
+    .dev-credit-heart {
+      color: var(--primary);
+      font-size: 0.8rem;
     }
 
     .dev-credit strong {
@@ -719,7 +763,7 @@
 
     .whatsapp-float:hover {
       background-color: var(--whatsapp-dark);
-      transform: translateY(-4px) scale(1.04);
+      transform: translateY(-4px) scale(1.06);
     }
 
     .whatsapp-float svg {
@@ -793,7 +837,7 @@
 
   <!-- Barra superior de Promo -->
   <div class="promo-top-bar">
-    ✦ PROMO DICIEMBRE & ENERO: Tu página web profesional por <strong>USD 190</strong> · <a href="#diseno-web">Reservar cupo</a>
+    ♥ PROMO DICIEMBRE & ENERO: Tu página web profesional por <strong>USD 190</strong> · <a href="#diseno-web">Reservar cupo</a>
   </div>
 
   <!-- Navegación -->
@@ -815,7 +859,7 @@
               </svg>
             </a>
           </li>
-          <li class="hide-mobile"><a href="https://wa.me/59891928528?text=Hola!%20Quiero%20agendar%20mi%20llamada%20gratuita%20de%2030%20minutos%20con%20FeLa%20%26%20Co." target="_blank" rel="noopener" class="nav-cta">Agendar llamada</a></li>
+          <li class="hide-mobile"><a href="https://calendly.com/fela-socialmedia/30min" target="_blank" rel="noopener" class="nav-cta">Agendar llamada</a></li>
           <li>
             <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -836,13 +880,13 @@
       <a href="nosotros.html">La Agencia</a>
       <a href="https://felacuadra.com" target="_blank" rel="noopener">Fe Lacuadra</a>
       <a href="https://www.instagram.com/fela__co/" target="_blank" rel="noopener">Instagram @fela__co</a>
-      <a href="https://wa.me/59891928528?text=Hola!%20Quiero%20agendar%20mi%20llamada%20gratuita%20de%2030%20minutos%20con%20FeLa%20%26%20Co." target="_blank" rel="noopener" class="nav-cta">Agendar llamada gratis (30 min)</a>
+      <a href="https://calendly.com/fela-socialmedia/30min" target="_blank" rel="noopener" class="nav-cta">Agendar llamada gratis (30 min)</a>
     </div>
   </header>
 
   <!-- Hero de Servicios -->
   <section class="page-hero">
-    <span class="badge">FeLa & Co. · Agencia de Marketing</span>
+    <span class="badge"><span class="heart-beat">♥</span> FeLa & Co. · Agencia de Marketing</span>
     <h1>Enchulamos tu marca <span class="highlight-title">para que venda más.</span></h1>
     <p>Combinamos estrategia de comunicación, producción presencial en Colonia del Sacramento y desarrollo web para profesionalizar cada punto de contacto de tu negocio.</p>
   </section>
@@ -850,8 +894,8 @@
   <!-- Detalle de los 3 Servicios -->
   <section class="detailed-services">
 
-    <!-- Bloque 1: Promo Web USD 190 -->
-    <article id="diseno-web" class="service-block promo-highlight reveal">
+    <!-- Bloque 1: Promo Web USD 190 (Fondo Fucsia) -->
+    <article id="diseno-web" class="service-block promo-fuchsia reveal">
       <div>
         <span class="service-number">01 · Promo Especial Diciembre & Enero</span>
         <div class="price-pill-inline">
@@ -863,7 +907,7 @@
         <div class="ideal-for">
           <strong>Ideal para:</strong> Emprendedores, profesionales independientes, estudios, locales comerciales y marcas de servicios que necesitan presencia digital profesional ya mismo.
         </div>
-        <a href="https://wa.me/59891928528?text=Hola!%20Quiero%20reservar%20la%20Promo%20Web%20de%20USD%20190%20de%20Diciembre%2FEnero." target="_blank" rel="noopener" class="btn-primary">Reservar Promo Web USD 190</a>
+        <a href="https://calendly.com/fela-socialmedia/30min" target="_blank" rel="noopener" class="btn-white">Agendar llamada para reservar ♥</a>
       </div>
       <div class="deliverables-box">
         <h3>¿Qué incluye este plan?</h3>
@@ -887,7 +931,7 @@
         <div class="ideal-for">
           <strong>Ideal para:</strong> Negocios y marcas en Colonia del Sacramento que quieren crecer orgánicamente en Instagram y TikTok pero no tienen tiempo ni ojo técnico para grabarse.
         </div>
-        <a href="https://wa.me/59891928528?text=Hola!%20Me%20interesa%20el%20servicio%20de%20Estrategia%20y%20Grabaci%C3%B3n%20de%20Contenido%20en%20Colonia." target="_blank" rel="noopener" class="btn-secondary">Consultar planes mensuales</a>
+        <a href="https://calendly.com/fela-socialmedia/30min" target="_blank" rel="noopener" class="btn-primary">Agendar llamada de diagnóstico</a>
       </div>
       <div class="deliverables-box">
         <h3>¿Qué incluye el acompañamiento?</h3>
@@ -911,7 +955,7 @@
         <div class="ideal-for">
           <strong>Ideal para:</strong> Marcas nuevas que están por lanzarse o negocios en marcha que sienten que su imagen actual quedó desactualizada.
         </div>
-        <a href="https://wa.me/59891928528?text=Hola!%20Quisiera%20pedir%20presupuesto%20para%20Identidad%20y%20Branding." target="_blank" rel="noopener" class="btn-secondary">Pedir propuesta de branding</a>
+        <a href="https://calendly.com/fela-socialmedia/30min" target="_blank" rel="noopener" class="btn-secondary">Agendar llamada por branding</a>
       </div>
       <div class="deliverables-box">
         <h3>¿Qué entregamos?</h3>
@@ -928,70 +972,72 @@
 
   </section>
 
-  <!-- Preguntas Frecuentes -->
-  <section class="faq-section reveal">
-    <div class="faq-header">
-      <h2>Preguntas frecuentes</h2>
-      <p>Respuestas claras antes de dar el primer paso.</p>
-    </div>
+  <!-- Preguntas Frecuentes (Fondo Fucsia) -->
+  <div class="faq-wrapper">
+    <section class="faq-section reveal">
+      <div class="faq-header">
+        <h2>Preguntas frecuentes</h2>
+        <p>Respuestas claras antes de dar el primer paso.</p>
+      </div>
 
-    <div class="faq-list">
-      <div class="faq-item">
-        <button class="faq-question">
-          <span>¿Qué necesito tener listo para contratar la Promo Web de USD 190?</span>
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-inner">
-            Solo necesitás tener claro qué servicios o productos ofrecés, tus datos de contacto (WhatsApp, Instagram, ubicación) y, si tenés, tu logotipo y fotos. Si todavía no tenés textos armados, nosotras te ayudamos a estructurarlos en nuestra llamada inicial para que comuniquen con claridad.
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Qué necesito tener listo para contratar la Promo Web de USD 190?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Solo necesitás tener claro qué servicios o productos ofrecés, tus datos de contacto (WhatsApp, Instagram, ubicación) y, si tenés, tu logotipo y fotos. Si todavía no tenés textos armados, nosotras te ayudamos a estructurarlos en nuestra llamada inicial para que comuniquen con claridad.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Cuánto tiempo demora la entrega de la página web?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Una vez que definimos el contenido y la estética en la reunión inicial, el desarrollo y publicación demora entre 7 y 10 días hábiles.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Trabajan solo con marcas de Colonia del Sacramento?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Las jornadas de grabación presencial las realizamos en Colonia del Sacramento y alrededores. Para diseño web, branding y consultoría estratégica trabajamos de forma 100% online con marcas de todo Uruguay, Argentina y la región.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿En qué consiste la llamada gratuita de 30 minutos?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Es una videollamada sin compromiso donde revisamos el estado actual de tu marca en redes o web, escuchamos tus objetivos y te recomendamos el plan o servicio que mejor se adapta a tu etapa actual.
+            </div>
           </div>
         </div>
       </div>
-
-      <div class="faq-item">
-        <button class="faq-question">
-          <span>¿Cuánto tiempo demora la entrega de la página web?</span>
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-inner">
-            Una vez que definimos el contenido y la estética en la reunión inicial, el desarrollo y publicación demora entre 7 y 10 días hábiles.
-          </div>
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question">
-          <span>¿Trabajan solo con marcas de Colonia del Sacramento?</span>
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-inner">
-            Las jornadas de grabación presencial las realizamos en Colonia del Sacramento y alrededores. Para diseño web, branding y consultoría estratégica trabajamos de forma 100% online con marcas de todo Uruguay, Argentina y la región.
-          </div>
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question">
-          <span>¿En qué consiste la llamada gratuita de 30 minutos?</span>
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-inner">
-            Es una videollamada sin compromiso donde revisamos el estado actual de tu marca en redes o web, escuchamos tus objetivos y te recomendamos el plan o servicio que mejor se adapta a tu etapa actual.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <!-- Cierre CTA Llamada Gratis -->
   <section class="cta-bottom reveal">
     <div class="cta-bottom-card">
       <h2>¿No sabés por dónde empezar?</h2>
       <p>Agendá tu llamada gratuita de 30 minutos. Revisamos tu marca juntos y armamos un plan claro para este cierre y comienzo de año.</p>
-      <a href="https://wa.me/59891928528?text=Hola!%20Quiero%20agendar%20mi%20llamada%20gratuita%20de%2030%20minutos%20con%20FeLa%20%26%20Co." target="_blank" rel="noopener" class="btn-white">Agendar llamada gratis (30 min)</a>
+      <a href="https://calendly.com/fela-socialmedia/30min" target="_blank" rel="noopener" class="btn-primary">Agendar llamada gratis (30 min)</a>
     </div>
   </section>
 
@@ -1021,7 +1067,7 @@
       <div class="footer-bottom">
         <span>© 2026 FeLa & Co. Todos los derechos reservados.</span>
         <a href="index.html" class="dev-credit">
-          <span class="dev-credit-dot"></span>
+          <span class="dev-credit-heart">♥</span>
           <span>Diseño & Desarrollo Web por <strong>FeLa & Co.</strong></span>
         </a>
       </div>
