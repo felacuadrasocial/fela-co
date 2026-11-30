@@ -7,8 +7,8 @@
   <style>
     :root {
       --primary: #BA4D99;
-      --primary-bright: #D6339C;
-      --primary-dark: #962E76;
+      --primary-dark: #9B3A7E;
+      --fuchsia-vibrant: #C84B9E;
       --secondary: #FFDDFC;
       --bg-cream: #FAF5ED;
       --text-dark: #2B1E27;
@@ -37,15 +37,15 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Barra de progreso */
+    /* Barra de progreso de lectura */
     .scroll-progress {
       position: fixed;
       top: 0;
       left: 0;
       height: 3.5px;
-      background: linear-gradient(90deg, var(--primary), var(--primary-bright), #FF85D0, var(--primary));
+      background: linear-gradient(90deg, var(--primary), #E978C5, var(--primary));
       background-size: 200% 100%;
-      animation: gradientShift 3s ease infinite;
+      animation: gradientShift 3.5s ease infinite;
       width: 0%;
       z-index: 1000;
       transition: width 0.1s ease-out;
@@ -59,11 +59,11 @@
 
     /* Barra superior de Promo Diciembre y Enero */
     .promo-top-bar {
-      background: linear-gradient(90deg, var(--primary-dark), var(--primary-bright), var(--primary));
+      background: linear-gradient(90deg, var(--primary) 0%, #D154A8 50%, var(--primary) 100%);
       color: var(--white);
       text-align: center;
       padding: 0.6rem 1rem;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       letter-spacing: 0.02em;
       position: relative;
@@ -88,13 +88,13 @@
       top: 0;
       background-color: rgba(250, 245, 237, 0.94);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(186, 77, 153, 0.18);
+      border-bottom: 1px solid rgba(186, 77, 153, 0.15);
       z-index: 100;
       transition: box-shadow 0.3s ease;
     }
 
     header.scrolled {
-      box-shadow: 0 8px 30px rgba(186, 77, 153, 0.12);
+      box-shadow: 0 8px 30px rgba(43, 30, 39, 0.07);
     }
 
     .nav-container {
@@ -110,7 +110,7 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .logo-link:hover {
@@ -147,13 +147,13 @@
       left: 0;
       width: 0%;
       height: 2px;
-      background-color: var(--primary-bright);
+      background-color: var(--primary);
       transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     nav a.nav-link:hover,
     nav a.nav-link.active {
-      color: var(--primary-bright);
+      color: var(--primary);
     }
 
     nav a.nav-link:hover::after,
@@ -170,13 +170,13 @@
       border-radius: 50%;
       color: var(--primary);
       background-color: rgba(186, 77, 153, 0.1);
-      transition: background-color 0.25s ease, color 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.3s ease;
     }
 
     .nav-ig:hover {
-      background-color: var(--primary-bright);
+      background-color: var(--primary);
       color: var(--white);
-      transform: rotate(10deg) scale(1.12);
+      transform: rotate(10deg) scale(1.1);
     }
 
     .nav-ig svg {
@@ -187,18 +187,19 @@
 
     .nav-cta {
       text-decoration: none;
-      background: linear-gradient(135deg, var(--primary-bright), var(--primary));
+      background-color: var(--primary);
       color: var(--white);
-      padding: 0.65rem 1.45rem;
+      padding: 0.65rem 1.4rem;
       border-radius: 50px;
       font-size: 0.92rem;
       font-weight: 600;
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
     }
 
     .nav-cta:hover {
-      transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 10px 22px rgba(214, 51, 156, 0.35);
+      background-color: var(--primary-dark);
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 20px rgba(186, 77, 153, 0.35);
     }
 
     /* Menú Hamburguesa Móvil */
@@ -233,7 +234,7 @@
     }
 
     .mobile-menu a.active-mobile {
-      color: var(--primary-bright);
+      color: var(--primary);
     }
 
     .mobile-menu a.nav-cta {
@@ -253,8 +254,8 @@
       border-radius: 50%;
       filter: blur(75px);
       z-index: -1;
-      opacity: 0.65;
-      animation: floatOrb 10s ease-in-out infinite alternate;
+      opacity: 0.72;
+      animation: floatOrb 8.5s ease-in-out infinite alternate;
     }
 
     .orb-1 {
@@ -266,17 +267,17 @@
     }
 
     .orb-2 {
-      width: 320px;
-      height: 320px;
-      background-color: rgba(214, 51, 156, 0.22);
-      bottom: 0;
+      width: 340px;
+      height: 340px;
+      background-color: rgba(186, 77, 153, 0.24);
+      bottom: -20px;
       left: 4%;
       animation-delay: -4s;
     }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, -25px) scale(1.12); }
+      100% { transform: translate(35px, -30px) scale(1.15); }
     }
 
     .hero {
@@ -309,28 +310,28 @@
       align-items: center;
       gap: 0.5rem;
       background-color: var(--secondary);
-      color: var(--primary-bright);
-      padding: 0.45rem 1.3rem;
+      color: var(--primary);
+      padding: 0.45rem 1.25rem;
       border-radius: 50px;
       font-size: 0.82rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       margin-bottom: 1.6rem;
-      border: 1px solid rgba(214, 51, 156, 0.25);
+      border: 1px solid rgba(186, 77, 153, 0.25);
     }
 
     .heart-beat {
       display: inline-block;
-      color: var(--primary-bright);
-      animation: heartBeat 1.4s ease-in-out infinite;
+      color: var(--primary);
+      animation: heartBeat 1.6s ease-in-out infinite;
     }
 
     @keyframes heartBeat {
       0%, 100% { transform: scale(1); }
-      25% { transform: scale(1.28); }
+      25% { transform: scale(1.3); }
       50% { transform: scale(1); }
-      75% { transform: scale(1.18); }
+      75% { transform: scale(1.22); }
     }
 
     .hero h1 {
@@ -344,7 +345,7 @@
     }
 
     .highlight-title {
-      color: var(--primary-bright);
+      color: var(--primary);
       display: inline-block;
     }
 
@@ -365,42 +366,78 @@
     .btn-primary {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, var(--primary-bright), var(--primary));
+      background-color: var(--primary);
       color: var(--white);
-      padding: 1.05rem 2.2rem;
+      padding: 1rem 2.1rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .btn-primary:hover::after {
+      left: 140%;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 28px rgba(186, 77, 153, 0.35);
+    }
+
+    .btn-secondary {
+      background-color: var(--white);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 1rem 2.1rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--secondary);
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .btn-white {
+      background-color: var(--white);
+      color: var(--primary);
+      padding: 1rem 2.2rem;
       border-radius: 50px;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.98rem;
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      gap: 0.5rem;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-4px) scale(1.02);
-      box-shadow: 0 14px 28px rgba(214, 51, 156, 0.36);
-    }
-
-    .btn-secondary {
-      background-color: var(--white);
-      color: var(--primary-bright);
-      border: 1.5px solid var(--primary-bright);
-      padding: 1.05rem 2.2rem;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.98rem;
-      transition: background-color 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .btn-secondary:hover {
+    .btn-white:hover {
       background-color: var(--secondary);
-      transform: translateY(-4px);
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
     }
 
-    /* Cintas deslizantes con corazones */
+    /* Cintas deslizantes */
     .marquee-section {
       padding: 1.5rem 0 2.5rem;
       overflow: hidden;
@@ -416,17 +453,17 @@
     }
 
     .marquee-primary {
-      background: linear-gradient(90deg, var(--primary-bright), var(--primary));
+      background: linear-gradient(90deg, var(--primary), #CE4EA5, var(--primary));
       color: var(--white);
       transform: rotate(-1.3deg) scale(1.02);
-      box-shadow: 0 8px 24px rgba(214, 51, 156, 0.22);
+      box-shadow: 0 10px 26px rgba(186, 77, 153, 0.22);
     }
 
     .marquee-secondary {
       background-color: var(--secondary);
-      color: var(--primary-bright);
-      border-top: 1px solid rgba(214, 51, 156, 0.25);
-      border-bottom: 1px solid rgba(214, 51, 156, 0.25);
+      color: var(--primary);
+      border-top: 1px solid rgba(186, 77, 153, 0.25);
+      border-bottom: 1px solid rgba(186, 77, 153, 0.25);
       transform: rotate(0.9deg) scale(1.02);
       margin-top: -4px;
     }
@@ -460,7 +497,7 @@
     }
 
     .marquee-heart {
-      font-size: 1rem;
+      font-size: 1.05rem;
     }
 
     @keyframes scrollLeft {
@@ -473,7 +510,7 @@
       100% { transform: translateX(0); }
     }
 
-    /* Sección Promo Destacada Web USD 190 - Fondo Fucsia Intenso */
+    /* Sección Promo Destacada Web USD 190 */
     .promo-banner-section {
       max-width: 1120px;
       margin: 2rem auto 0;
@@ -481,25 +518,23 @@
     }
 
     .promo-card {
-      background: linear-gradient(135deg, var(--primary-bright) 0%, var(--primary) 60%, var(--primary-dark) 100%);
+      background: linear-gradient(135deg, #BA4D99 0%, #D152A7 50%, #963478 100%);
       color: var(--white);
       border-radius: 28px;
-      padding: 3.2rem 3.2rem;
+      padding: 3.2rem;
       display: grid;
       grid-template-columns: 1.35fr 0.85fr;
       gap: 2.5rem;
       align-items: center;
-      box-shadow: 0 22px 48px rgba(214, 51, 156, 0.28);
+      box-shadow: 0 22px 48px rgba(186, 77, 153, 0.28);
       position: relative;
       overflow: hidden;
     }
 
     .promo-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
+      display: inline-block;
       background-color: var(--secondary);
-      color: var(--primary-bright);
+      color: var(--primary);
       font-size: 0.78rem;
       font-weight: 800;
       text-transform: uppercase;
@@ -510,7 +545,7 @@
     }
 
     .promo-card h2 {
-      font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+      font-size: clamp(1.8rem, 3.2vw, 2.45rem);
       line-height: 1.18;
       margin-bottom: 0.9rem;
       letter-spacing: -0.02em;
@@ -518,7 +553,7 @@
 
     .promo-card p {
       color: var(--secondary);
-      font-size: 1.03rem;
+      font-size: 1.02rem;
       margin-bottom: 1.4rem;
     }
 
@@ -526,14 +561,15 @@
       background-color: var(--white);
       color: var(--text-dark);
       border-radius: 22px;
-      padding: 2.1rem 1.8rem;
+      padding: 2rem 1.8rem;
       text-align: center;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: floatCard 4.5s ease-in-out infinite alternate;
     }
 
-    .promo-card:hover .promo-price-box {
-      transform: translateY(-5px) scale(1.02);
+    @keyframes floatCard {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-7px); }
     }
 
     .promo-price-label {
@@ -546,9 +582,9 @@
     }
 
     .promo-price-amount {
-      font-size: 3.2rem;
+      font-size: 3.1rem;
       font-weight: 800;
-      color: var(--primary-bright);
+      color: var(--primary);
       line-height: 1.1;
       margin: 0.35rem 0;
       letter-spacing: -0.03em;
@@ -566,7 +602,7 @@
       margin-bottom: 1.3rem;
     }
 
-    /* Sección Servicios con tarjetas dinámicas */
+    /* Sección Servicios */
     .services {
       max-width: 1120px;
       margin: 0 auto;
@@ -598,48 +634,49 @@
 
     .service-card {
       background-color: var(--white);
-      border: 1.5px solid rgba(186, 77, 153, 0.18);
-      border-radius: 24px;
+      border: 1px solid rgba(186, 77, 153, 0.2);
+      border-radius: 22px;
       padding: 2.5rem 2rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transform-style: preserve-3d;
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+      transition: transform 0.25s ease-out, box-shadow 0.35s ease, border-color 0.3s ease;
     }
 
     .service-card:hover {
-      border-color: var(--primary-bright);
-      box-shadow: 0 24px 44px rgba(214, 51, 156, 0.16);
+      border-color: var(--primary);
+      box-shadow: 0 24px 46px rgba(186, 77, 153, 0.16);
     }
 
-    .service-card.fuchsia-card {
-      background: linear-gradient(155deg, var(--primary-bright) 0%, var(--primary) 100%);
+    .service-card.featured {
+      background: linear-gradient(160deg, var(--primary) 0%, #9E3880 100%);
       color: var(--white);
       border: none;
+      box-shadow: 0 18px 38px rgba(186, 77, 153, 0.24);
     }
 
-    .service-card.fuchsia-card .service-tag {
+    .service-card.featured .service-tag {
       color: var(--secondary);
     }
 
-    .service-card.fuchsia-card h3 {
+    .service-card.featured h3 {
       color: var(--white);
     }
 
-    .service-card.fuchsia-card p {
+    .service-card.featured p {
       color: var(--secondary);
     }
 
-    .service-card.fuchsia-card .service-list {
+    .service-card.featured .service-list {
       border-top-color: rgba(255, 255, 255, 0.22);
     }
 
-    .service-card.fuchsia-card .service-list li {
+    .service-card.featured .service-list li {
       color: var(--white);
     }
 
-    .service-card.fuchsia-card .service-list li::before {
+    .service-card.featured .service-list li::before {
       color: var(--secondary);
     }
 
@@ -648,7 +685,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--primary-bright);
+      color: var(--primary);
       margin-bottom: 1rem;
       display: block;
     }
@@ -675,10 +712,10 @@
     .service-list li {
       font-size: 0.92rem;
       color: var(--text-dark);
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
       padding-left: 1.35rem;
       position: relative;
-      transition: transform 0.25s ease;
+      transition: transform 0.2s ease;
     }
 
     .service-card:hover .service-list li {
@@ -687,18 +724,19 @@
 
     .service-list li::before {
       content: "♥";
-      color: var(--primary-bright);
-      font-size: 0.8rem;
+      color: var(--primary);
+      font-size: 0.75rem;
       position: absolute;
       left: 0;
+      top: 2px;
     }
 
-    /* Sección Diferencial / Cómo trabajamos - Fondo Fucsia */
+    /* Sección Diferencial / Cómo trabajamos (Fondo Fucsia) */
     .approach {
-      background: linear-gradient(135deg, var(--primary-bright) 0%, var(--primary) 100%);
+      background: linear-gradient(135deg, var(--primary) 0%, #C94D9F 100%);
       color: var(--white);
       padding: 5.5rem 2rem;
-      margin: 2rem 0;
+      margin: 1.5rem 0;
     }
 
     .approach-container {
@@ -731,14 +769,14 @@
 
     .step-item {
       background-color: rgba(255, 255, 255, 0.13);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       padding: 1.45rem 1.65rem;
-      border-radius: 18px;
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+      border-radius: 16px;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
     }
 
     .step-item:hover {
-      transform: translateX(12px) scale(1.01);
+      transform: translateX(12px);
       background-color: rgba(255, 255, 255, 0.22);
     }
 
@@ -763,14 +801,14 @@
 
     .about-card {
       background-color: var(--white);
-      border: 1.5px solid rgba(186, 77, 153, 0.2);
+      border: 1px solid rgba(186, 77, 153, 0.22);
       border-radius: 26px;
       padding: 3.2rem;
       display: grid;
       grid-template-columns: 1.4fr 1fr;
       gap: 3rem;
       align-items: center;
-      box-shadow: 0 12px 30px rgba(43, 30, 39, 0.03);
+      box-shadow: 0 14px 34px rgba(186, 77, 153, 0.06);
     }
 
     .about-content h2 {
@@ -793,13 +831,13 @@
       background-color: var(--secondary);
       padding: 2rem;
       border-radius: 20px;
-      border: 1px solid rgba(214, 51, 156, 0.22);
+      border: 1px solid rgba(186, 77, 153, 0.25);
     }
 
     .highlight-item strong {
       display: block;
-      color: var(--primary-bright);
-      font-size: 1.22rem;
+      color: var(--primary);
+      font-size: 1.2rem;
       margin-bottom: 0.2rem;
     }
 
@@ -808,25 +846,26 @@
       color: var(--text-dark);
     }
 
-    /* Sección Agendar Llamada Gratis 30 Min - Fondo Fucsia Vibrante */
+    /* Sección Agendar Llamada Gratis 30 min (Fondo Fucsia) */
     .contact {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
       padding: 5.5rem 2rem 6.5rem;
       text-align: center;
     }
 
     .contact-box {
-      background: linear-gradient(145deg, var(--primary-bright) 0%, var(--primary) 100%);
+      background: linear-gradient(135deg, var(--primary) 0%, #9E3880 100%);
       color: var(--white);
-      border-radius: 30px;
+      border-radius: 28px;
       padding: 3.8rem 2.5rem;
-      box-shadow: 0 22px 48px rgba(214, 51, 156, 0.26);
+      box-shadow: 0 22px 48px rgba(186, 77, 153, 0.28);
     }
 
     .contact-box .badge {
       background-color: var(--white);
-      color: var(--primary-bright);
+      color: var(--primary);
+      border: none;
     }
 
     .contact h2 {
@@ -840,7 +879,7 @@
       color: var(--secondary);
       font-size: 1.06rem;
       max-width: 580px;
-      margin: 0 auto 2.3rem;
+      margin: 0 auto 2.2rem;
     }
 
     .contact-actions {
@@ -851,41 +890,22 @@
       flex-wrap: wrap;
     }
 
-    .btn-white-solid {
-      background-color: var(--white);
-      color: var(--primary-bright);
-      padding: 1.05rem 2.2rem;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.98rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-    }
-
-    .btn-white-solid:hover {
-      transform: translateY(-4px) scale(1.03);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
-    }
-
     .btn-outline-white {
       background-color: transparent;
       color: var(--white);
       border: 1.5px solid var(--white);
-      padding: 1.05rem 2.2rem;
+      padding: 1rem 2.1rem;
       border-radius: 50px;
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 0.98rem;
-      transition: background-color 0.25s ease, color 0.25s ease, transform 0.3s ease;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
     }
 
     .btn-outline-white:hover {
       background-color: var(--white);
-      color: var(--primary-bright);
-      transform: translateY(-4px);
+      color: var(--primary);
+      transform: translateY(-3px);
     }
 
     /* Footer */
@@ -933,7 +953,7 @@
     }
 
     .footer-links a:hover {
-      color: var(--primary-bright);
+      color: var(--primary);
     }
 
     .footer-social-btn {
@@ -941,7 +961,7 @@
       align-items: center;
       gap: 0.5rem;
       background-color: var(--secondary);
-      color: var(--primary-bright) !important;
+      color: var(--primary) !important;
       padding: 0.55rem 1.1rem;
       border-radius: 50px;
       font-weight: 600 !important;
@@ -950,7 +970,7 @@
     }
 
     .footer-social-btn:hover {
-      background-color: var(--primary-bright);
+      background-color: var(--primary);
       color: var(--white) !important;
       transform: translateY(-2px);
     }
@@ -974,10 +994,10 @@
     .dev-credit {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       background-color: var(--bg-cream);
-      border: 1px solid rgba(214, 51, 156, 0.25);
-      padding: 0.45rem 1.1rem;
+      border: 1px solid rgba(186, 77, 153, 0.2);
+      padding: 0.45rem 1.05rem;
       border-radius: 50px;
       color: var(--text-dark);
       font-weight: 500;
@@ -986,18 +1006,18 @@
     }
 
     .dev-credit:hover {
-      border-color: var(--primary-bright);
+      border-color: var(--primary);
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(214, 51, 156, 0.14);
+      box-shadow: 0 6px 16px rgba(186, 77, 153, 0.12);
     }
 
     .dev-credit-heart {
-      color: var(--primary-bright);
-      font-size: 0.9rem;
+      color: var(--primary);
+      font-size: 0.8rem;
     }
 
     .dev-credit strong {
-      color: var(--primary-bright);
+      color: var(--primary);
       font-weight: 700;
     }
 
@@ -1016,7 +1036,7 @@
       padding: 14px;
       border-radius: 50px;
       box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .whatsapp-float:hover {
@@ -1098,7 +1118,7 @@
       .promo-card,
       .about-card,
       .contact-box {
-        padding: 2rem 1.5rem;
+        padding: 2.2rem 1.5rem;
       }
       .hero {
         padding: 3.6rem 1.5rem 3rem;
@@ -1182,4 +1202,290 @@
     <div class="ambient-orb orb-2"></div>
     <section class="hero">
       <span class="badge hero-anim hero-anim-1"><span class="heart-beat">♥</span> Agencia de Marketing · Colonia del Sacramento</span>
-      <h1 class="hero-anim
+      <h1 class="hero-anim hero-anim-2">Enchulamos tu marca <span class="highlight-title">para que venda más.</span></h1>
+      <p class="hero-anim hero-anim-3">Ayudamos a marcas de productos y servicios a vender con ritmo: diseñamos la estrategia, vamos a grabar tu contenido en Colonia del Sacramento y desarrollamos tu página web profesional.</p>
+      <div class="hero-buttons hero-anim hero-anim-4">
+        <a href="https://calendly.com/fela-socialmedia/30min" target="_blank" rel="noopener" class="btn-primary">Agendar llamada gratis (30 min)</a>
+        <a href="#promo-web" class="btn-secondary">Ver Promo Web USD 190</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Cintas Deslizantes -->
+  <div class="marquee-section" aria-hidden="true">
+    <div class="marquee-track-wrapper marquee-primary">
+      <div class="marquee-content">
+        <span class="marquee-item">Agencia de Marketing <span class="marquee-heart">♥</span></span>
+        <span class="marquee-item">Grabación Presencial en Colonia <span class="marquee-heart">♥</span></span>
+        <span class="marquee-item">Promo Web USD 190 · Dic & Ene <span class="marquee-heart">♥</span></span>
+        <span class="marquee-item">Branding & Estrategia Orgánica <span class="marquee-heart">♥</span></span>
+      </div>
+      <div class="marquee-content">
+        <span class="marquee-item">Agencia de Marketing <span class="marquee-heart">♥</span></span>
+        <span class="marquee-item">Grabación Presencial en Colonia <span class="marquee-heart">♥</span></span>
+        <span class="marquee-item">Promo Web USD 190 · Dic & Ene <span class="marquee-heart">♥</span></span>
+        <span class="marquee-item">Branding & Estrategia Orgánica <span class="marquee-heart">♥</span></span>
+      </div>
+    </div>
+
+    <div class="marquee-track-wrapper marquee-secondary marquee-reverse">
+      <div class="marquee-content">
+        <span class="marquee-item">+10 Años en Comunicación <span class="marquee-heart">♥</span></span>
+        <span class="marquee-item">Colonia del Sacramento, Uruguay <span class="marquee-heart">♥</span></span>
+        <span class="marquee-item">Llamada Diagnóstico Gratis 30 Min <span class="marquee-heart">♥</span></span>
+        <span class="marquee-item">Sitios Web que Convierten <span class="marquee-heart">♥</span></span>
+      </div>
+      <div class="marquee-content">
+        <span class="marquee-item">+10 Años en Comunicación <span class="marquee-heart">♥</span></span>
+        <span class="marquee-item">Colonia del Sacramento, Uruguay <span class="marquee-heart">♥</span></span>
+        <span class="marquee-item">Llamada Diagnóstico Gratis 30 Min <span class="marquee-heart">♥</span></span>
+        <span class="marquee-item">Sitios Web que Convierten <span class="marquee-heart">♥</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bloque Promo Web USD 190 -->
+  <section id="promo-web" class="promo-banner-section reveal">
+    <div class="promo-card">
+      <div>
+        <span class="promo-pill">♥ Especial Diciembre & Enero</span>
+        <h2>Lanzá tu página web profesional antes de arrancar el año.</h2>
+        <p>Dejá de perder clientes por no tener un espacio propio fuera de redes. Diseñamos y publicamos tu web minimalista, rápida, adaptada a celulares y conectada directo a tu WhatsApp.</p>
+        <a href="servicios.html#diseno-web" style="color: var(--white); font-weight: 600; text-underline-offset: 4px;">Ver todo lo que incluye el plan web →</a>
+      </div>
+      <div class="promo-price-box">
+        <span class="promo-price-label">Tarifa promocional</span>
+        <div class="promo-price-amount"><span>USD</span> 190</div>
+        <span class="promo-price-note">Válido reservando en Diciembre y Enero</span>
+        <a href="https://calendly.com/fela-socialmedia/30min" target="_blank" rel="noopener" class="btn-primary" style="width: 100%; justify-content: center;">Agendar para reservar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios" class="services">
+    <div class="section-header reveal">
+      <h2>Servicios de la Agencia</h2>
+      <p>Soluciones integrales para marcas que buscan orden, estética y resultados orgánicos.</p>
+    </div>
+
+    <div class="services-grid">
+      <article class="service-card tilt-card reveal delay-1">
+        <div>
+          <span class="service-tag">Redes Sociales · Presencial</span>
+          <h3>Estrategia & Creación de Contenido Orgánico</h3>
+          <p>Pensamos qué comunicar y vamos personalmente a grabar el material de tu marca en Colonia del Sacramento.</p>
+        </div>
+        <ul class="service-list">
+          <li>Planificación y estrategia mensual</li>
+          <li>Jornadas de grabación presencial en Colonia</li>
+          <li>Edición de Reels, TikTok y piezas orgánicas</li>
+          <li>Guiones e ideas alineadas a tu marca</li>
+        </ul>
+      </article>
+
+      <article class="service-card featured tilt-card reveal delay-2">
+        <div>
+          <span class="service-tag">♥ Promo Dic & Ene · USD 190</span>
+          <h3>Creación de Páginas Web</h3>
+          <p>Sitios web profesionales, dinámicos y directos al grano para presentar tus servicios y convertir visitas en consultas reales.</p>
+        </div>
+        <ul class="service-list">
+          <li>Diseño moderno 100% adaptado a celulares</li>
+          <li>Integración directa con WhatsApp y agenda</li>
+          <li>Publicación y configuración de dominio</li>
+          <li>Entrega ágil llave en mano</li>
+        </ul>
+      </article>
+
+      <article class="service-card tilt-card reveal delay-3">
+        <div>
+          <span class="service-tag">Identidad Visual</span>
+          <h3>Branding & Diseño de Marca</h3>
+          <p>Creamos las bases visuales para que tu negocio se vea sólido y coherente en redes sociales, locales y web.</p>
+        </div>
+        <ul class="service-list">
+          <li>Paleta de colores y tipografías</li>
+          <li>Diseño de logotipo y variantes</li>
+          <li>Lineamientos visuales para Instagram</li>
+          <li>Kit base listo para usar</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Diferencial (Fondo Fucsia) -->
+  <section id="metodo" class="approach">
+    <div class="approach-container">
+      <div class="reveal">
+        <h2>No solo te decimos qué publicar: vamos y lo grabamos con vos.</h2>
+        <p>Combinamos planificación estratégica de agencia con producción presencial en Colonia del Sacramento para que tengas contenido auténtico sin frenar tu operación diaria.</p>
+      </div>
+      <div class="steps-box">
+        <div class="step-item reveal delay-1">
+          <strong>01. Diagnóstico y estrategia</strong>
+          <span>Definimos objetivos, pilares de contenido y las ideas exactas antes de prender la cámara.</span>
+        </div>
+        <div class="step-item reveal delay-2">
+          <strong>02. Jornada de grabación en Colonia</strong>
+          <span>Vamos a tu local, estudio o locación y grabamos todo el material de forma ágil y dirigida.</span>
+        </div>
+        <div class="step-item reveal delay-3">
+          <strong>03. Edición, web y lanzamiento</strong>
+          <span>Entregamos tus piezas listas para publicar y tu plataforma web activa para recibir clientes.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- La Agencia -->
+  <section id="nosotros" class="about">
+    <div class="about-card reveal">
+      <div class="about-content">
+        <span class="service-tag">♥ La Agencia</span>
+        <h2>Estrategia corporativa aplicada a marcas cercanas.</h2>
+        <p>FeLa & Co. nace en Colonia del Sacramento (Uruguay) bajo la dirección de Fernanda Lacuadra, comunicadora argentina con <strong>más de 10 años de experiencia en comunicación</strong>.</p>
+        <p>Tras una sólida trayectoria trabajando en empresas multinacionales, trasladamos esa metodología y criterio estratégico a una agencia pensada para acompañar a negocios y proyectos que buscan crecer con ritmo y autenticidad.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <strong class="counter" data-target="10" data-prefix="+" data-suffix=" años">+10 años</strong>
+          <span>De trayectoria liderando comunicación estratégica y creación de contenido.</span>
+        </div>
+        <div class="highlight-item">
+          <strong>Experiencia multinacional</strong>
+          <span>Metodología y estructura probada adaptada a la escala de cada cliente.</span>
+        </div>
+        <div class="highlight-item">
+          <strong>Base en Colonia del Sacramento</strong>
+          <span>Producción presencial local y desarrollo web para marcas de toda la región.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Agendar Llamada Gratis 30 Min (Fondo Fucsia) -->
+  <section id="agendar" class="contact reveal">
+    <div class="contact-box">
+      <span class="badge"><span class="heart-beat">♥</span> Sin cargo · 30 Minutos</span>
+      <h2>Agendá una llamada gratuita para analizar tu marca</h2>
+      <p>Conversamos 30 minutos por videollamada sobre tus redes, tu página web o la promo de USD 190 para darte claridad sobre el mejor paso para tu negocio.</p>
+      <div class="contact-actions">
+        <a href="https://calendly.com/fela-socialmedia/30min" target="_blank" rel="noopener" class="btn-white">Agendar llamada gratis (30 min)</a>
+        <a href="https://www.instagram.com/fela__co/" target="_blank" rel="noopener" class="btn-outline-white">Escribirnos por Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand-info">
+          <strong style="color: var(--primary); font-size: 1.15rem;">FeLa & Co. · Agencia de Marketing</strong>
+          <p>Contenido orgánico, branding y desarrollo web · Colonia del Sacramento, Uruguay.</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="index.html">Inicio</a>
+          <a href="servicios.html">Servicios</a>
+          <a href="nosotros.html">La Agencia</a>
+          <a href="https://felacuadra.com" target="_blank" rel="noopener">Fe Lacuadra</a>
+          <a href="https://www.instagram.com/fela__co/" target="_blank" rel="noopener" class="footer-social-btn">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            @fela__co
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 FeLa & Co. Todos los derechos reservados.</span>
+        <a href="index.html" class="dev-credit">
+          <span class="dev-credit-heart">♥</span>
+          <span>Diseño & Desarrollo Web por <strong>FeLa & Co.</strong></span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante de WhatsApp -->
+  <a href="https://wa.me/59891928528?text=Hola!%20Me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20FeLa%20%26%20Co." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+    <span class="whatsapp-tooltip">Escribinos por WhatsApp</span>
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.712 6.404L3.1 29.02l6.794-1.782a12.743 12.743 0 0 0 6.11 1.562h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.634-3.75-9.052A12.716 12.716 0 0 0 16.004 3.2zm0 23.436h-.004a10.61 10.61 0 0 1-5.408-1.48l-.388-.23-4.032 1.058 1.076-3.932-.252-.402a10.587 10.587 0 0 1-1.624-5.65c0-5.862 4.77-10.632 10.636-10.632 2.84 0 5.51 1.108 7.516 3.116a10.563 10.563 0 0 1 3.114 7.52c0 5.864-4.77 10.632-10.634 10.632zm5.834-7.964c-.32-.16-1.892-.934-2.186-1.04-.292-.108-.506-.16-.72.16-.212.32-.826 1.04-1.012 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.186.212-.32.32-.534.106-.212.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.212 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.212 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.292-.214-.612-.374z"/>
+    </svg>
+  </a>
+
+  <!-- Scripts -->
+  <script>
+    const header = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (scrollTop / docHeight) * 100;
+      document.getElementById('scrollProgress').style.width = progress + '%';
+      header.classList.toggle('scrolled', scrollTop > 20);
+    });
+
+    // Menú Móvil
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+      });
+    }
+
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    const tiltCards = document.querySelectorAll('.tilt-card');
+    tiltCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        if (window.innerWidth <= 820) return;
+        const rect = card.getBoundingClientRect();
+        const rotateX = (((e.clientY - rect.top) - rect.height / 2) / (rect.height / 2)) * -5;
+        const rotateY = (((e.clientX - rect.left) - rect.width / 2) / (rect.width / 2)) * 5;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+      });
+    });
+
+    const counters = document.querySelectorAll('.counter');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.getAttribute('data-target'), 10);
+          const prefix = el.getAttribute('data-prefix') || '';
+          const suffix = el.getAttribute('data-suffix') || '';
+          let current = 0;
+          const timer = setInterval(() => {
+            current += 1;
+            el.textContent = `${prefix}${current}${suffix}`;
+            if (current >= target) clearInterval(timer);
+          }, Math.max(40, Math.floor(900 / target)));
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(counter => counterObserver.observe(counter));
+  </script>
+
+</body>
+</html>
