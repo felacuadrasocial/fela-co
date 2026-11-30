@@ -335,7 +335,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-size: clamp(2.5rem, 5.2vw, 4.3rem);
       font-weight: 700;
       line-height: 1.12;
       letter-spacing: -0.03em;
@@ -344,15 +344,9 @@
       margin: 0 auto 1.5rem;
     }
 
-    .dynamic-word {
+    .highlight-title {
       color: var(--primary);
       display: inline-block;
-      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .dynamic-word.fade-out {
-      opacity: 0;
-      transform: translateY(10px) scale(0.97);
     }
 
     .hero p {
@@ -1133,7 +1127,7 @@
     <div class="ambient-orb orb-2"></div>
     <section class="hero">
       <span class="badge hero-anim hero-anim-1"><span class="pulse-dot"></span> Agencia de Marketing · Colonia del Sacramento</span>
-      <h1 class="hero-anim hero-anim-2">Contenido real, estrategia clara y presencia digital <span class="dynamic-word" id="rotatingWord">con identidad.</span></h1>
+      <h1 class="hero-anim hero-anim-2">Enchulamos tu marca <span class="highlight-title">para que venda más.</span></h1>
       <p class="hero-anim hero-anim-3">Ayudamos a marcas de productos y servicios a vender con ritmo: diseñamos la estrategia, vamos a grabar tu contenido en Colonia del Sacramento y desarrollamos tu página web profesional.</p>
       <div class="hero-buttons hero-anim hero-anim-4">
         <a href="#agendar" class="btn-primary">Agendar llamada gratis (30 min)</a>
@@ -1345,4 +1339,78 @@
   <a href="https://wa.me/59891928528?text=Hola!%20Me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20FeLa%20%26%20Co." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
     <span class="whatsapp-tooltip">Escribinos por WhatsApp</span>
     <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-      <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1
+      <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.712 6.404L3.1 29.02l6.794-1.782a12.743 12.743 0 0 0 6.11 1.562h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.634-3.75-9.052A12.716 12.716 0 0 0 16.004 3.2zm0 23.436h-.004a10.61 10.61 0 0 1-5.408-1.48l-.388-.23-4.032 1.058 1.076-3.932-.252-.402a10.587 10.587 0 0 1-1.624-5.65c0-5.862 4.77-10.632 10.636-10.632 2.84 0 5.51 1.108 7.516 3.116a10.563 10.563 0 0 1 3.114 7.52c0 5.864-4.77 10.632-10.634 10.632zm5.834-7.964c-.32-.16-1.892-.934-2.186-1.04-.292-.108-.506-.16-.72.16-.212.32-.826 1.04-1.012 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.186.212-.32.32-.534.106-.212.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.212 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.212 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.292-.214-.612-.374z"/>
+    </svg>
+  </a>
+
+  <!-- Scripts -->
+  <script>
+    const header = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (scrollTop / docHeight) * 100;
+      document.getElementById('scrollProgress').style.width = progress + '%';
+      header.classList.toggle('scrolled', scrollTop > 20);
+    });
+
+    // Menú Móvil
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+      });
+    }
+
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    const tiltCards = document.querySelectorAll('.tilt-card');
+    tiltCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        if (window.innerWidth <= 820) return;
+        const rect = card.getBoundingClientRect();
+        const rotateX = (((e.clientY - rect.top) - rect.height / 2) / (rect.height / 2)) * -4;
+        const rotateY = (((e.clientX - rect.left) - rect.width / 2) / (rect.width / 2)) * 4;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+      });
+    });
+
+    const counters = document.querySelectorAll('.counter');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.getAttribute('data-target'), 10);
+          const prefix = el.getAttribute('data-prefix') || '';
+          const suffix = el.getAttribute('data-suffix') || '';
+          let current = 0;
+          const timer = setInterval(() => {
+            current += 1;
+            el.textContent = `${prefix}${current}${suffix}`;
+            if (current >= target) clearInterval(timer);
+          }, Math.max(40, Math.floor(900 / target)));
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(counter => counterObserver.observe(counter));
+  </script>
+
+</body>
+</html>
