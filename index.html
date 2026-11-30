@@ -85,7 +85,7 @@
     header {
       position: sticky;
       top: 0;
-      background-color: rgba(250, 245, 237, 0.92);
+      background-color: rgba(250, 245, 237, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(186, 77, 153, 0.15);
       z-index: 100;
@@ -199,6 +199,47 @@
       background-color: var(--primary-dark);
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(186, 77, 153, 0.3);
+    }
+
+    /* Menú Hamburguesa Móvil */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--primary);
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0.9rem;
+      background-color: var(--bg-cream);
+      padding: 1.4rem 2rem 2rem;
+      border-bottom: 1px solid rgba(186, 77, 153, 0.2);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 0.35rem 0;
+    }
+
+    .mobile-menu a.active-mobile {
+      color: var(--primary);
+    }
+
+    .mobile-menu a.nav-cta {
+      color: var(--white);
+      text-align: center;
+      margin-top: 0.4rem;
     }
 
     /* Hero Section */
@@ -994,6 +1035,11 @@
       .hide-mobile {
         display: none;
       }
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
       .promo-card,
       .approach-container,
       .about-card {
@@ -1048,7 +1094,7 @@
           <li class="hide-mobile"><a href="index.html" class="nav-link active">Inicio</a></li>
           <li class="hide-mobile"><a href="servicios.html" class="nav-link">Servicios</a></li>
           <li class="hide-mobile"><a href="nosotros.html" class="nav-link">La Agencia</a></li>
-          <li><a href="https://felacuadra.com" target="_blank" rel="noopener" class="nav-link">Fe Lacuadra</a></li>
+          <li class="hide-mobile"><a href="https://felacuadra.com" target="_blank" rel="noopener" class="nav-link">Fe Lacuadra</a></li>
           <li>
             <a href="https://www.instagram.com/fela__co/" target="_blank" rel="noopener" class="nav-ig" aria-label="Instagram de FeLa & Co.">
               <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -1056,9 +1102,28 @@
               </svg>
             </a>
           </li>
-          <li><a href="#agendar" class="nav-cta">Agendar llamada</a></li>
+          <li class="hide-mobile"><a href="#agendar" class="nav-cta">Agendar llamada</a></li>
+          <li>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+          </li>
         </ul>
       </nav>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" class="active-mobile">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="nosotros.html">La Agencia</a>
+      <a href="https://felacuadra.com" target="_blank" rel="noopener">Fe Lacuadra</a>
+      <a href="https://www.instagram.com/fela__co/" target="_blank" rel="noopener">Instagram @fela__co</a>
+      <a href="#agendar" class="nav-cta mobile-close">Agendar llamada gratis (30 min)</a>
     </div>
   </header>
 
@@ -1117,7 +1182,7 @@
         <span class="promo-pill">✦ Especial Diciembre & Enero</span>
         <h2>Lanzá tu página web profesional antes de arrancar el año.</h2>
         <p>Dejá de perder clientes por no tener un espacio propio fuera de redes. Diseñamos y publicamos tu web minimalista, rápida, adaptada a celulares y conectada directo a tu WhatsApp.</p>
-        <a href="servicios.html" style="color: var(--white); font-weight: 600; text-underline-offset: 4px;">Ver todo lo que incluye el plan web →</a>
+        <a href="servicios.html#diseno-web" style="color: var(--white); font-weight: 600; text-underline-offset: 4px;">Ver todo lo que incluye el plan web →</a>
       </div>
       <div class="promo-price-box">
         <span class="promo-price-label">Tarifa promocional</span>
@@ -1136,7 +1201,6 @@
     </div>
 
     <div class="services-grid">
-      <!-- Servicio 1 -->
       <article class="service-card tilt-card reveal delay-1">
         <div>
           <span class="service-tag">Redes Sociales · Presencial</span>
@@ -1151,7 +1215,6 @@
         </ul>
       </article>
 
-      <!-- Servicio 2: Promo -->
       <article class="service-card featured tilt-card reveal delay-2">
         <div>
           <span class="service-tag">Promo Dic & Ene · USD 190</span>
@@ -1166,7 +1229,6 @@
         </ul>
       </article>
 
-      <!-- Servicio 3 -->
       <article class="service-card tilt-card reveal delay-3">
         <div>
           <span class="service-tag">Identidad Visual</span>
@@ -1283,78 +1345,4 @@
   <a href="https://wa.me/59891928528?text=Hola!%20Me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20FeLa%20%26%20Co." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
     <span class="whatsapp-tooltip">Escribinos por WhatsApp</span>
     <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-      <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.712 6.404L3.1 29.02l6.794-1.782a12.743 12.743 0 0 0 6.11 1.562h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.634-3.75-9.052A12.716 12.716 0 0 0 16.004 3.2zm0 23.436h-.004a10.61 10.61 0 0 1-5.408-1.48l-.388-.23-4.032 1.058 1.076-3.932-.252-.402a10.587 10.587 0 0 1-1.624-5.65c0-5.862 4.77-10.632 10.636-10.632 2.84 0 5.51 1.108 7.516 3.116a10.563 10.563 0 0 1 3.114 7.52c0 5.864-4.77 10.632-10.634 10.632zm5.834-7.964c-.32-.16-1.892-.934-2.186-1.04-.292-.108-.506-.16-.72.16-.212.32-.826 1.04-1.012 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.186.212-.32.32-.534.106-.212.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.212 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.212 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.292-.214-.612-.374z"/>
-    </svg>
-  </a>
-
-  <!-- Scripts -->
-  <script>
-    const header = document.getElementById('mainHeader');
-    window.addEventListener('scroll', () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = (scrollTop / docHeight) * 100;
-      document.getElementById('scrollProgress').style.width = progress + '%';
-      header.classList.toggle('scrolled', scrollTop > 20);
-    });
-
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealElements.forEach(el => revealObserver.observe(el));
-
-    const words = ['con identidad.', 'que conecta.', 'en movimiento.', 'con estrategia.'];
-    let wordIndex = 0;
-    const rotatingEl = document.getElementById('rotatingWord');
-    setInterval(() => {
-      rotatingEl.classList.add('fade-out');
-      setTimeout(() => {
-        wordIndex = (wordIndex + 1) % words.length;
-        rotatingEl.textContent = words[wordIndex];
-        rotatingEl.classList.remove('fade-out');
-      }, 350);
-    }, 3200);
-
-    const tiltCards = document.querySelectorAll('.tilt-card');
-    tiltCards.forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        if (window.innerWidth <= 820) return;
-        const rect = card.getBoundingClientRect();
-        const rotateX = (((e.clientY - rect.top) - rect.height / 2) / (rect.height / 2)) * -4;
-        const rotateY = (((e.clientX - rect.left) - rect.width / 2) / (rect.width / 2)) * 4;
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
-      });
-    });
-
-    const counters = document.querySelectorAll('.counter');
-    const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const el = entry.target;
-          const target = parseInt(el.getAttribute('data-target'), 10);
-          const prefix = el.getAttribute('data-prefix') || '';
-          const suffix = el.getAttribute('data-suffix') || '';
-          let current = 0;
-          const timer = setInterval(() => {
-            current += 1;
-            el.textContent = `${prefix}${current}${suffix}`;
-            if (current >= target) clearInterval(timer);
-          }, Math.max(40, Math.floor(900 / target)));
-          counterObserver.unobserve(el);
-        }
-      });
-    }, { threshold: 0.5 });
-    counters.forEach(counter => counterObserver.observe(counter));
-  </script>
-
-</body>
-</html>
+      <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1
